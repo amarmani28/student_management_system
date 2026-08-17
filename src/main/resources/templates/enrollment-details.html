@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head}">
+    <title>Enrollment Details - Student Management System</title>
+</head>
+
+<body>
+
+<div class="d-flex" id="wrapper">
+
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <!-- Page Content -->
+    <div id="page-content-wrapper">
+
+        <!-- Navbar -->
+        <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+        <div class="container-fluid px-4 py-4">
+
+            <div class="bg-primary text-white rounded-3 p-4 mb-4">
+                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <h2 class="mb-1">Enrollment Details</h2>
+                        <p class="mb-0 opacity-75">
+                            Overview of courses, fees, and student information.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/enrollments/enrollmentList}"
+                       class="btn btn-light text-primary fw-semibold">
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Back to Enrolled Students
+                    </a>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Student Information -->
+                <div class="col-lg-4">
+
+                    <div class="card h-100 mb-3 mb-lg-4">
+
+                        <div class="card-header bg-white">
+                            <i class="bi bi-person-badge me-1"></i>
+                            Student Information
+                        </div>
+
+                        <div class="card-body">
+
+                            <p class="mb-2">
+                                <strong>Name:</strong>
+                                <span th:text="${enrollmentSummaryDTO.studentName}">
+                                       Jane Doe
+                                </span>
+                            </p>
+
+                            <p class="mb-2">
+                                <strong>Email:</strong>
+                                <span th:text="${enrollmentSummaryDTO.email}">
+                                        jane@example.com
+                                </span>
+                            </p>
+
+                            <p class="mb-2">
+                                <strong>Phone:</strong>
+                                <span th:text="${enrollmentSummaryDTO.phoneNumber != null ? enrollmentSummaryDTO.phoneNumber : 'N/A'}">
+                                        +91 9876543210
+                                </span>
+                            </p>
+
+                            <div class="p-3 bg-light border rounded mt-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Total Courses</span>
+                                    <strong th:text="${enrollmentSummaryDTO.courseCount}">
+                                        0
+                                    </strong>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <span>Total Fee</span>
+                                    <strong class="text-primary"
+                                            th:text="'₹ ' + ${enrollmentSummaryDTO.totalFee}">
+                                        ₹ 0.00
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enrolled Courses -->
+                <div class="col-lg-8">
+
+                    <div class="card h-100">
+
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                            <span>
+                                <i class="bi bi-journal-check me-1"></i>
+                                Enrolled Courses
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+
+                                    <thead>
+                                    <tr>
+                                        <th>Course Name</th>
+                                        <th>Course Code</th>
+                                        <th>Description</th>
+                                        <th class="text-end">Fee</th>
+                                    </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                    <tr th:if="${enrollmentSummaryDTO.courseList == null or #lists.isEmpty(enrollmentSummaryDTO.courseList)}">
+                                        <td colspan="4" class="text-center text-muted py-4">No active course enrollments found for this student.</td>
+                                    </tr>
+                                    <tr th:each="course : ${enrollmentSummaryDTO.courseList}">
+                                        <td th:text="${course.courseName}">Web Development</td>
+                                        <td th:text="${course.courseCode}">WEB101</td>
+                                        <td th:text="${course.description != null ? course.description : 'No description available'}">
+                                            Build responsive websites and apps.
+                                        </td>
+                                        <td class="text-end" th:text="'₹ ' + ${course.fee}">
+                                            ₹ 1200.00
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer -->
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<!-- Scripts -->
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

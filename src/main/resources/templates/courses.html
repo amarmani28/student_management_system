@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head}"></head>
+
+<body>
+
+<div class="d-flex" id="wrapper">
+
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <!-- Page Content -->
+    <div id="page-content-wrapper">
+
+        <!-- Navbar -->
+        <div th:replace="~{fragments/layout :: navbar}"></div>
+
+        <div class="container-fluid px-4 py-4">
+
+            <!-- Notification Message -->
+            <div th:if="${message}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${message}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Courses</h2>
+
+                <a th:href="@{/course/new}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i> Add New Course
+                </a>
+            </div>
+
+            <div class="card mb-4">
+
+                <div class="card-header bg-white">
+                    <i class="bi bi-table me-1"></i> Course List
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover table-striped">
+
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Course Name</th>
+                                <th>Course Code</th>
+                                <th>Course Fee</th>
+                                <th>Duration</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+
+                            <tr th:if="${courses.empty}">
+                                <td colspan="6" class="text-center text-muted py-4">No courses available.</td>
+                            </tr>
+
+                            <tr th:each="course : ${courses.content}">
+                                <td th:text="${course.id}">1</td>
+                                <td th:text="${course.courseName}">Web Development</td>
+                                <td th:text="${course.courseCode}">WEB101</td>
+                                <td th:text="'₹ ' + ${course.fee}">₹ 1000</td>
+                                <td th:text="${course.duration}">6 Months</td>
+
+                                <td>
+
+                                    <!-- View -->
+                                    <a th:href="@{/course/{id}(id=${course.id})}"
+                                       class="btn btn-sm btn-info text-white me-1"
+                                       title="View Details">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+
+                                    <!-- Edit -->
+                                    <a th:href="@{/course/{id}/edit(id=${course.id})}"
+                                       class="btn btn-sm btn-warning text-white me-1"
+                                       title="Edit Course">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <!-- Delete -->
+                                    <form th:action="@{/course/{id}/delete(id=${course.id})}"
+                                          method="post"
+                                          style="display: inline;"
+                                          onsubmit="return confirm('Are you sure you want to delete this course?');">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger"
+                                                title="Delete Course">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+
+                                    </form>
+
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Dynamic Pagination -->
+                    <nav aria-label="Course pagination" th:if="${courses.totalPages > 1}">
+
+                        <ul class="pagination justify-content-end">
+
+                            <!-- Previous Page -->
+                            <li class="page-item" th:classappend="${!courses.hasPrevious()} ? 'disabled'">
+                                <a class="page-link"
+                                   th:href="@{/course/list(page=${courses.number - 1})}">
+                                    Previous
+                                </a>
+                            </li>
+
+                            <!-- Page Numbers -->
+                            <li class="page-item"
+                                th:each="i : ${#numbers.sequence(0, courses.totalPages - 1)}"
+                                th:classappend="${courses.number == i} ? 'active'">
+                                <a class="page-link"
+                                   th:href="@{/course/list(page=${i})}"
+                                   th:text="${i + 1}">1</a>
+                            </li>
+
+                            <!-- Next Page -->
+                            <li class="page-item" th:classappend="${!courses.hasNext()} ? 'disabled'">
+                                <a class="page-link"
+                                   th:href="@{/course/list(page=${courses.number + 1})}">
+                                    Next
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </nav>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+<!-- Scripts -->
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+
+</body>
+</html>

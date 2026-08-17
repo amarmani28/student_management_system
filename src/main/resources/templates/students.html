@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head}"></head>
+
+<body>
+
+<div id="wrapper">
+
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <div id="page-content-wrapper">
+
+        <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+        <div class="container-fluid px-4 py-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2>Students</h2>
+
+                <a th:href="@{/students/new}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Add New Student
+
+                </a>
+
+            </div>
+
+            <!-- Success Message -->
+            <div th:if="${message}"
+                 class="alert alert-success alert-dismissible fade show"
+                 role="alert">
+
+                <i class="bi bi-check-circle-fill me-1"></i>
+
+                <span th:text="${message}">
+                Operation successful!
+            </span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+
+            <!-- Student Table -->
+            <div class="card mb-4">
+
+                <div class="card-header bg-white">
+
+                    <i class="bi bi-table me-1"></i>
+                    Student List
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover table-striped align-middle">
+
+                            <thead>
+
+                            <tr>
+
+                                <!-- S.No. instead of Database ID -->
+                                <th>S.No.</th>
+
+                                <th>Name</th>
+
+                                <th>Email</th>
+
+                                <th>Phone</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                            <!-- No students -->
+                            <tr th:if="${students == null or students.isEmpty()}">
+
+                                <td colspan="5"
+                                    class="text-center text-muted py-4">
+
+                                    No student records found.
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Students -->
+                            <tr th:each="student, stat : ${students}">
+
+                                <!--
+                                    Sequential number.
+
+                                    Page 0:
+                                    1, 2, 3
+
+                                    Page 1:
+                                    4, 5, 6
+
+                                    Page 2:
+                                    7, 8, 9
+                                -->
+                                <td th:text="${currentPage * pageSize + stat.index + 1}">
+                                    1
+                                </td>
+
+
+                                <!-- Name -->
+                                <td th:text="${student.firstName + ' ' + student.lastName}">
+                                    John Doe
+                                </td>
+
+
+                                <!-- Email -->
+                                <td th:text="${student.email}">
+                                    john@example.com
+                                </td>
+
+
+                                <!-- Phone -->
+                                <td th:text="${student.phoneNumber != null ? student.phoneNumber : 'N/A'}">
+                                    9876543210
+                                </td>
+
+
+                                <!-- Actions -->
+                                <td>
+
+                                    <!-- View -->
+                                    <a th:href="@{/students/{id}(id=${student.id})}"
+                                       class="btn btn-sm btn-info text-white me-1"
+                                       title="View">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </a>
+
+
+                                    <!-- Edit -->
+                                    <a th:href="@{/students/{id}/edit(id=${student.id})}"
+                                       class="btn btn-sm btn-warning text-white me-1"
+                                       title="Edit">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+
+
+                                    <!-- Delete -->
+                                    <a th:href="@{/students/{id}/delete(id=${student.id})}"
+                                       class="btn btn-sm btn-danger"
+                                       title="Delete"
+                                       onclick="return confirm('Are you sure you want to permanently delete this student?');">
+
+                                        <i class="bi bi-trash"></i>
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- Pagination -->
+                    <nav th:if="${totalPages > 1}"
+                         aria-label="Student pagination">
+
+                        <ul class="pagination justify-content-end">
+
+
+                            <!-- Previous -->
+                            <li class="page-item"
+                                th:classappend="${currentPage == 0} ? 'disabled'">
+
+                                <a class="page-link"
+                                   th:href="@{/students/list(page=${currentPage - 1},size=${pageSize})}">
+
+                                    Previous
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Page Numbers -->
+                            <li class="page-item"
+                                th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                                th:classappend="${i == currentPage} ? 'active'">
+
+                                <a class="page-link"
+                                   th:href="@{/students/list(page=${i},size=${pageSize})}"
+                                   th:text="${i + 1}">
+
+                                    1
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Next -->
+                            <li class="page-item"
+                                th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+
+                                <a class="page-link"
+                                   th:href="@{/students/list(page=${currentPage + 1},size=${pageSize})}">
+
+                                    Next
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </nav>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer -->
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+
+    </div>
+
+
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}">
+</th:block>
+
+</body>
+
+</html>
