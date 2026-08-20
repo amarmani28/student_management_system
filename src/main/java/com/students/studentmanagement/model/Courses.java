@@ -52,11 +52,7 @@ public class Courses {
 
     @PrePersist
     public void onCreate() {
-        createdAt = LocalDateTime.now();
-
-        if (!active) {
-            active = true;
-        }
+        this.createdAt = LocalDateTime.now();
     }
 
     public Long getId() {
